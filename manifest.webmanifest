@@ -1,0 +1,16 @@
+{
+  "name": "Jadwal Sholat & Arah Kiblat",
+  "short_name": "Jadwal Sholat",
+  "description": "Jadwal sholat seluruh Indonesia, imsakiyah Ramadan, dan arah kiblat. Bisa offline.",
+  "lang": "id",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c2b33",
+  "theme_color": "#0c2b33",
+  "icons": [
+    {"src": "ikon/ikon-192.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "ikon/ikon-512.png", "sizes": "512x512", "type": "image/png"},
+    {"src": "ikon/ikon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}

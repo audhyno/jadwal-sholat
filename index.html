@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="id" data-tema="terang">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Jadwal Sholat & Arah Kiblat: seluruh Indonesia</title>
+<meta name="description" content="Jadwal sholat hari ini dan sebulan untuk 514 kabupaten/kota dan 7.000+ kecamatan di Indonesia, imsakiyah Ramadan, arah kiblat dengan kompas, dan pengingat waktu sholat. Bisa dipakai offline.">
+<meta name="theme-color" content="#0c2b33" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#081a1f" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="ikon/ikon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="ikon/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f2ea; --kartu:#fffdf8; --tinta:#0c2b33; --redup:#5b6b6c; --garis:#e4ded0; --lembut:#efe9dc;
+  --teal:#0f6e6a; --teal-muda:#d5ece8; --emas:#c48a1c; --emas-muda:#fbf0d6; --merah:#b3261e; --merah-muda:#fbe7e5;
+  --malam:#0c2b33; --malam2:#134049; --teks-malam:#d6e7e4;
+  --bayang:0 1px 2px rgba(12,43,51,.06),0 14px 34px -20px rgba(12,43,51,.35);
+  color-scheme:light;
+}
+[data-tema="gelap"]{
+  --bg:#081a1f; --kartu:#0f262c; --tinta:#e4efed; --redup:#93a8a8; --garis:#1f3c43; --lembut:#132f36;
+  --teal:#4cc3b5; --teal-muda:#12403f; --emas:#e6b04a; --emas-muda:#3a2e14; --merah:#f2867c; --merah-muda:#3d1c1a;
+  --malam:#06161a; --malam2:#0f2a31; --teks-malam:#c9dcd9;
+  --bayang:0 1px 2px rgba(0,0,0,.3),0 14px 34px -20px rgba(0,0,0,.6);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--tinta);font:400 16px/1.5 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--emas);outline-offset:2px}
+.angka{font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+@media (max-width:480px){.wrap{padding:0 14px}}
+svg.i{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- kepala ---------- */
+.atas{background:var(--malam);color:#fff;padding-top:env(safe-area-inset-top)}
+.atas .wrap{display:flex;align-items:center;gap:10px;height:64px}
+.merek{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.01em;color:#fff;text-decoration:none;white-space:nowrap}
+.merek img{width:32px;height:32px;border-radius:9px}
+.atas .aksi{margin-left:auto;display:flex;gap:6px}
+.tbl{background:rgba(255,255,255,.1);border:0;border-radius:11px;padding:9px 13px;color:#fff;font-weight:600;font-size:15px;display:inline-flex;align-items:center;gap:8px}
+.tbl:hover{background:rgba(255,255,255,.18)}
+@media (max-width:560px){.tbl span{display:none}.tbl{padding:10px}.merek{font-size:17px}}
+
+/* ---------- pahlawan ---------- */
+.hero{background:radial-gradient(1200px 400px at 85% -10%,#1d5a61 0,transparent 60%),linear-gradient(180deg,var(--malam),var(--malam2));color:var(--teks-malam);padding:8px 0 96px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:60px;background:linear-gradient(transparent,rgba(0,0,0,.08))}
+.lokasi{display:inline-flex;align-items:center;gap:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:#fff;border-radius:99px;padding:7px 14px 7px 11px;font-weight:700;font-size:15px;max-width:100%}
+.lokasi:hover{background:rgba(255,255,255,.14)}
+.lokasi b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:700}
+.lokasi small{color:#a9c6c2;font-weight:600;white-space:nowrap}
+.tanggal{margin:14px 0 0;font-size:15px;color:#b9d3cf}
+.tanggal b{color:#fff;font-weight:700}
+.tanggal .hj{color:var(--emas);font-weight:700}
+.hitung{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-top:22px}
+.menuju{font-size:15px;color:#b9d3cf;font-weight:600}
+.menuju b{color:#fff}
+.mundur{font-size:clamp(46px,9vw,76px);font-weight:800;color:#fff;line-height:1;letter-spacing:-.03em;margin-top:6px}
+.mundur .titik{opacity:.45}
+.sekarang{font-size:14px;color:#9ebdb8;margin-top:10px}
+.sekarang b{color:#fff}
+.hitung .tombol-hero{display:flex;gap:8px;flex-wrap:wrap}
+.tbh{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#fff;border-radius:12px;padding:9px 14px;font-weight:600;font-size:14px}
+.tbh:hover{background:rgba(255,255,255,.14)}
+
+/* kartu waktu */
+.waktu{margin-top:-72px;position:relative;z-index:1;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.waktu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.w{background:var(--kartu);border:1px solid var(--garis);border-radius:16px;padding:14px 12px 12px;box-shadow:var(--bayang);position:relative;min-width:0}
+.w .nm{font-size:13px;font-weight:700;color:var(--redup);text-transform:uppercase;letter-spacing:.06em;display:flex;align-items:center;justify-content:space-between;gap:4px}
+.w .jm{font-size:clamp(22px,3vw,28px);font-weight:800;letter-spacing:-.02em;margin-top:4px}
+.w .ket{font-size:12px;color:var(--redup);margin-top:2px;min-height:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w.sunah .jm{color:var(--redup);font-weight:700}
+.w.lewat .jm{opacity:.55}
+.w.kini{border-color:var(--teal);box-shadow:0 0 0 2px var(--teal),var(--bayang)}
+.w.kini .ket{color:var(--teal);font-weight:700}
+.w.depan{background:var(--emas-muda);border-color:var(--emas)}
+.w.depan .ket{color:var(--emas);font-weight:700}
+.lonceng{border:0;background:none;padding:4px;margin:-4px -4px -4px 0;border-radius:8px;color:var(--redup);display:inline-flex}
+.lonceng:hover{background:var(--lembut)}
+.lonceng svg{width:16px;height:16px}
+.lonceng[aria-pressed="true"]{color:var(--emas)}
+.lonceng[aria-pressed="true"] svg{fill:currentColor}
+@media (max-width:420px){.w .ket{font-size:11px}.w{padding:11px 9px 10px;border-radius:14px}.w .nm{font-size:11px;letter-spacing:.03em}.waktu{gap:7px}.lonceng svg{width:14px;height:14px}}
+
+.pesan-def{margin-top:14px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:var(--emas-muda);border:1px solid var(--emas);border-radius:14px;padding:12px 14px;font-size:15px}
+.pesan-def p{margin:0;flex:1;min-width:220px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--garis);background:var(--kartu);color:var(--tinta);border-radius:12px;padding:9px 14px;font-weight:700;font-size:15px;white-space:nowrap}
+.btn:hover{border-color:var(--tinta)}
+.btn.utama{background:var(--teal);border-color:var(--teal);color:#fff}
+[data-tema="gelap"] .btn.utama{color:#06161a}
+.btn.utama:hover{filter:brightness(1.08)}
+.btn.kecil{padding:6px 10px;font-size:14px;border-radius:10px}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* hari besar */
+.peristiwa{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+@media (max-width:600px){.peristiwa{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-14px;margin-right:-14px;padding:0 14px 4px;scrollbar-width:none}.peristiwa::-webkit-scrollbar{display:none}.ps{flex:0 0 78%;scroll-snap-align:start}}
+.ps{background:var(--kartu);border:1px solid var(--garis);border-radius:14px;padding:12px 14px;display:flex;gap:12px;align-items:center}
+.ps .hr{min-width:52px;text-align:center;background:var(--teal-muda);color:var(--teal);border-radius:10px;padding:6px 4px;font-weight:800;font-size:20px;line-height:1.1}
+.ps .hr small{display:block;font-size:11px;font-weight:700}
+.ps b{display:block;font-size:15px}
+.ps span{font-size:13px;color:var(--redup)}
+
+/* ---------- tab ---------- */
+.tab{display:flex;gap:4px;margin:28px 0 0;border-bottom:1px solid var(--garis);overflow-x:auto;scrollbar-width:none}
+.tab::-webkit-scrollbar{display:none}
+.tab button{border:0;background:none;padding:12px 14px;font-weight:700;font-size:15px;color:var(--redup);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.tab button[aria-selected="true"]{color:var(--tinta);border-bottom-color:var(--emas)}
+.tab button:hover{color:var(--tinta)}
+.panel{padding:20px 0 40px}
+.kepala-panel{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.kepala-panel h2{margin:0;font-size:22px;letter-spacing:-.01em;margin-right:auto}
+.kepala-panel h2 small{display:block;font-size:14px;color:var(--redup);font-weight:600;letter-spacing:0}
+.navbulan{display:flex;align-items:center;gap:6px}
+.navbulan select{border:1px solid var(--garis);background:var(--kartu);border-radius:10px;padding:7px 8px;font-weight:700}
+
+/* tabel */
+.gulung{overflow-x:auto;border:1px solid var(--garis);border-radius:16px;background:var(--kartu);box-shadow:var(--bayang)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{padding:9px 10px;text-align:center;white-space:nowrap}
+thead th{position:sticky;top:0;background:var(--lembut);font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--redup);font-weight:800}
+tbody tr{border-top:1px solid var(--garis)}
+tbody td:first-child,thead th:first-child{position:sticky;left:0;background:var(--kartu);text-align:left;z-index:1}
+thead th:first-child{background:var(--lembut);z-index:2}
+td.tg b{display:block;font-size:15px}
+td.tg small{color:var(--redup);font-size:12px}
+td.hj{color:var(--redup);font-size:13px}
+tr.jumat td{background:color-mix(in srgb,var(--teal-muda) 45%,var(--kartu))}
+tr.hariini td{background:var(--emas-muda)!important;font-weight:700}
+tr.besar td.hj{color:var(--teal);font-weight:700}
+td.buka{color:var(--teal);font-weight:800}
+td.imsak{color:var(--emas);font-weight:800}
+.catatan{font-size:14px;color:var(--redup);margin:12px 2px 0}
+.catatan b{color:var(--tinta)}
+
+/* ---------- kiblat ---------- */
+.kiblat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;align-items:start}
+@media (max-width:820px){.kiblat{grid-template-columns:minmax(0,1fr)}}
+.kartu{background:var(--kartu);border:1px solid var(--garis);border-radius:18px;box-shadow:var(--bayang);padding:20px}
+.kartu h3{margin:0 0 4px;font-size:18px}
+.kartu > p{margin:0 0 12px;color:var(--redup);font-size:15px}
+.kompas-kartu{text-align:center}
+.derajat{font-size:46px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.derajat small{font-size:16px;font-weight:700;color:var(--redup);letter-spacing:0}
+.subderajat{color:var(--redup);margin-top:6px;font-size:15px}
+.kompas{position:relative;width:min(300px,78vw);aspect-ratio:1;margin:18px auto 10px}
+.kompas svg{width:100%;height:100%;display:block}
+#piringan{transition:transform .25s ease-out;transform-origin:150px 150px}
+.kompas.tanpa-anim #piringan{transition:none}
+.status-kompas{min-height:48px;font-size:15px;font-weight:600;color:var(--redup);display:flex;align-items:center;justify-content:center;gap:8px}
+.status-kompas.pas{color:var(--teal)}
+.status-kompas.pas b{font-size:18px}
+.daftar-info{display:grid;gap:10px;margin:0;padding:0;list-style:none}
+.daftar-info li{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px dashed var(--garis);padding-bottom:9px}
+.daftar-info li:last-child{border:0;padding:0}
+.daftar-info span{color:var(--redup);font-size:15px}
+.daftar-info li > span:first-child{flex:none;max-width:55%}
+.daftar-info b{text-align:right}
+.tips{margin:14px 0 0;padding-left:20px;color:var(--redup);font-size:14px}
+.tips li{margin:4px 0}
+
+/* ---------- pengaturan ---------- */
+.atur{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}
+.f{margin-bottom:16px}
+.f:last-child{margin-bottom:0}
+.f > label,.f .lbl{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+.f small.bantu{display:block;color:var(--redup);font-size:13px;margin-top:5px}
+.pilih{width:100%;border:1.5px solid var(--garis);background:var(--kartu);border-radius:12px;padding:10px 12px;font-size:16px}
+.chip-grup{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--garis);background:var(--kartu);border-radius:99px;padding:7px 13px;font-size:14px;font-weight:700}
+.chip:hover{border-color:var(--tinta)}
+.chip[aria-pressed="true"]{background:var(--tinta);color:var(--bg);border-color:var(--tinta)}
+.koreksi{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.koreksi label{display:flex;flex-direction:column;font-size:12px;font-weight:700;color:var(--redup);text-transform:uppercase;letter-spacing:.04em;gap:4px}
+.stepper{display:flex;align-items:center;border:1.5px solid var(--garis);border-radius:10px;overflow:hidden;background:var(--kartu)}
+.stepper button{border:0;background:none;width:30px;height:34px;font-weight:800;font-size:16px;color:var(--redup);flex:none}
+.stepper button:hover{background:var(--lembut);color:var(--tinta)}
+.stepper input{width:100%;min-width:0;border:0;background:none;text-align:center;font-weight:800;font-size:15px;padding:0;-moz-appearance:textfield;appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.saklar,.f > label.saklar{display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:700;cursor:pointer}
+.saklar input{appearance:none;-webkit-appearance:none;width:46px;height:28px;border-radius:99px;background:var(--garis);position:relative;flex:none;transition:background .15s;cursor:pointer;margin:0}
+.saklar input::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.25);transition:transform .15s}
+.saklar input:checked{background:var(--teal)}
+.saklar input:checked::after{transform:translateX(18px)}
+.peringatan{background:var(--merah-muda);color:var(--merah);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;margin-top:8px}
+.ok{background:var(--teal-muda);color:var(--teal);border-radius:10px;padding:8px 12px;font-size:14px;font-weight:600;margin-top:8px}
+
+/* ---------- dialog lokasi ---------- */
+dialog{border:0;padding:0;background:var(--kartu);color:var(--tinta);border-radius:20px;width:min(560px,calc(100vw - 24px));max-height:min(720px,calc(100dvh - 24px));box-shadow:0 30px 80px -20px rgba(0,0,0,.5);overflow:hidden}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgba(6,22,26,.55);backdrop-filter:blur(2px)}
+.dkepala{display:flex;align-items:center;justify-content:space-between;padding:16px 18px 8px}
+.dkepala h2{margin:0;font-size:19px}
+.tutup{border:0;background:var(--lembut);border-radius:10px;width:36px;height:36px;display:inline-flex;align-items:center;justify-content:center}
+.dcari{padding:6px 18px 12px;display:grid;gap:10px;border-bottom:1px solid var(--garis)}
+.kotak-cari{display:flex;align-items:center;gap:8px;border:1.5px solid var(--garis);border-radius:12px;padding:0 12px;background:var(--bg)}
+.kotak-cari:focus-within{border-color:var(--teal)}
+.kotak-cari input{flex:1;min-width:0;border:0;background:none;padding:12px 0;font-size:16px;outline:none}
+.hasil{overflow-y:auto;padding:6px 8px 12px;flex:1;min-height:120px}
+.hasil h4{margin:10px 10px 4px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--redup)}
+.hasil button{display:flex;width:100%;text-align:left;border:0;background:none;border-radius:12px;padding:10px 12px;gap:12px;align-items:center}
+.hasil button:hover,.hasil button.fokus{background:var(--lembut)}
+.hasil button svg{color:var(--redup)}
+.hasil button b{display:block;font-weight:700}
+.hasil button span{font-size:13px;color:var(--redup)}
+.hasil button mark{background:var(--emas-muda);color:inherit;border-radius:3px}
+.hasil .kosong{padding:24px 12px;text-align:center;color:var(--redup)}
+.galat-gps{font-size:14px;color:var(--merah);margin:0}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:var(--tinta);color:var(--bg);padding:11px 16px;border-radius:12px;font-weight:600;font-size:15px;box-shadow:0 10px 30px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.2s;z-index:50;max-width:calc(100vw - 32px);text-align:center}
+.toast.tampil{opacity:1;transform:translateX(-50%) translateY(0)}
+
+footer{border-top:1px solid var(--garis);padding:22px 0 calc(30px + env(safe-area-inset-bottom));color:var(--redup);font-size:14px}
+footer p{margin:4px 0}
+footer a{color:inherit}
+
+.cetak-judul{display:none}
+@media print{
+  @page{margin:12mm}
+  :root,[data-tema="gelap"]{--bg:#fff;--kartu:#fff;--tinta:#000;--redup:#444;--garis:#bbb;--lembut:#eee;--emas-muda:#f3f3f3;--teal-muda:#f6f6f6;--teal:#000;--emas:#000}
+  body{background:#fff;font-size:12px}
+  .atas,.hero,.waktu,.pesan-def,.peristiwa,.tab,.kepala-panel .btn,.navbulan,footer,.toast,dialog,.tidak-cetak{display:none!important}
+  .panel{display:none!important;padding:0}
+  body[data-cetak="bulanan"] #pBulanan,body[data-cetak="imsakiyah"] #pImsakiyah{display:block!important}
+  .cetak-judul{display:block;margin:0 0 8px}
+  .cetak-judul h1{font-size:18px;margin:0}
+  .cetak-judul p{margin:2px 0 0;font-size:12px}
+  .kepala-panel{display:none}
+  .gulung{border:0;box-shadow:none;overflow:visible}
+  th,td{padding:2.5px 6px;font-size:11px}
+  td.tg b{display:inline;font-size:11px;margin-right:4px}
+  td.tg small{font-size:10px}
+  .catatan{font-size:10px}
+  thead th{position:static}
+  tbody td:first-child,thead th:first-child{position:static}
+  tr{break-inside:avoid}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="atas">
+  <div class="wrap">
+    <a class="merek" href="./"><img src="ikon/ikon.svg" alt="" width="32" height="32">Jadwal Sholat</a>
+    <div class="aksi">
+      <button class="tbl" id="bTema" type="button" aria-label="Ganti tema"><svg class="i" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><span>Tema</span></button>
+      <button class="tbl" id="bPasang" type="button" hidden><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg><span>Pasang</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <button class="lokasi" id="bLokasi" type="button" aria-haspopup="dialog">
+      <svg class="i" viewBox="0 0 24 24"><path d="M12 22s7-6.1 7-12a7 7 0 1 0-14 0c0 5.9 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <b id="namaLokasi">Memuat lokasi…</b><small id="zonaLokasi"></small>
+      <svg class="i" viewBox="0 0 24 24" style="width:15px;height:15px;opacity:.7"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <p class="tanggal"><b id="tglMasehi"></b> · <span class="hj" id="tglHijriah"></span></p>
+    <div class="hitung">
+      <div>
+        <div class="menuju" id="menuju">&nbsp;</div>
+        <div class="mundur angka" id="mundur" aria-live="off">--:--:--</div>
+        <div class="sekarang" id="sekarang">&nbsp;</div>
+      </div>
+      <div class="tombol-hero">
+        <button class="tbh" id="bBagikan" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Bagikan</button>
+        <button class="tbh" id="bPengingatCepat" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span id="lblPengingat">Pengingat</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="waktu" id="waktu"></div>
+  <div class="pesan-def" id="pesanDef" hidden>
+    <p>Lokasi masih <b>bawaan (Jakarta Pusat)</b>. Pilih kota atau kecamatanmu supaya jadwalnya tepat.</p>
+    <button class="btn utama kecil" id="bGpsCepat" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg>Pakai GPS</button>
+    <button class="btn kecil" id="bCariCepat" type="button">Cari kota</button>
+  </div>
+  <div class="peristiwa" id="peristiwa" aria-label="Hari besar Islam terdekat"></div>
+
+  <nav class="tab" role="tablist" aria-label="Menu">
+    <button role="tab" id="tBulanan" aria-controls="pBulanan" aria-selected="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4m8-4v4"/></svg>Jadwal Bulanan</button>
+    <button role="tab" id="tImsakiyah" aria-controls="pImsakiyah" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>Imsakiyah Ramadan</button>
+    <button role="tab" id="tKiblat" aria-controls="pKiblat" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Arah Kiblat</button>
+    <button role="tab" id="tAtur" aria-controls="pAtur" aria-selected="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>Pengaturan</button>
+  </nav>
+
+  <section class="panel" id="pBulanan" role="tabpanel" aria-labelledby="tBulanan">
+    <div class="cetak-judul"><h1 id="cjBulanan"></h1><p class="cj-sub"></p></div>
+    <div class="kepala-panel">
+      <h2 id="judulBulan">Jadwal bulanan<small></small></h2>
+      <div class="navbulan">
+        <button class="btn kecil" id="bBulanSebelum" type="button" aria-label="Bulan sebelumnya"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+        <select id="pilihBulan" aria-label="Bulan"></select>
+        <select id="pilihTahun" aria-label="Tahun"></select>
+        <button class="btn kecil" id="bBulanSesudah" type="button" aria-label="Bulan berikutnya"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></button>
+      </div>
+      <button class="btn kecil" id="bCetakBulanan" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Cetak / PDF</button>
+      <button class="btn kecil" id="bCsvBulanan" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>CSV</button>
+    </div>
+    <div class="gulung"><table id="tabelBulanan"></table></div>
+    <p class="catatan" id="catatanBulanan"></p>
+  </section>
+
+  <section class="panel" id="pImsakiyah" role="tabpanel" aria-labelledby="tImsakiyah" hidden>
+    <div class="cetak-judul"><h1 id="cjImsakiyah"></h1><p class="cj-sub"></p></div>
+    <div class="kepala-panel">
+      <h2 id="judulImsakiyah">Imsakiyah Ramadan<small></small></h2>
+      <button class="btn kecil" id="bCetakImsakiyah" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a1 1 0 0 1-1-1v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6a1 1 0 0 1-1 1h-2"/><rect x="6" y="14" width="12" height="7"/></svg>Cetak / PDF</button>
+      <button class="btn kecil" id="bCsvImsakiyah" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M5 21h14"/></svg>CSV</button>
+    </div>
+    <div class="gulung"><table id="tabelImsakiyah"></table></div>
+    <p class="catatan">Awal Ramadan resmi ditetapkan pemerintah lewat sidang isbat. Kalau tanggalnya beda dengan tabel ini, ubah <b>Penyesuaian tanggal Hijriah</b> di Pengaturan. Imsak = 10 menit sebelum Subuh.</p>
+  </section>
+
+  <section class="panel" id="pKiblat" role="tabpanel" aria-labelledby="tKiblat" hidden>
+    <div class="kiblat">
+      <div class="kartu kompas-kartu">
+        <div class="derajat angka" id="kDerajat">--°</div>
+        <div class="subderajat" id="kSub">dari arah utara, searah jarum jam</div>
+        <div class="kompas" id="kompas">
+          <svg viewBox="0 0 300 300" aria-label="Kompas arah kiblat" role="img">
+            <g id="piringan"></g>
+            <path d="M150 6 140 26h20z" fill="var(--merah)" id="penunjuk"/>
+            <circle cx="150" cy="150" r="5" fill="var(--tinta)"/>
+          </svg>
+        </div>
+        <div class="status-kompas" id="kStatus">Kompas belum aktif</div>
+        <button class="btn utama" id="bKompas" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>Aktifkan kompas</button>
+      </div>
+      <div style="display:grid;gap:20px">
+        <div class="kartu">
+          <h3>Detail arah kiblat</h3>
+          <p id="kLokasi"></p>
+          <ul class="daftar-info">
+            <li><span>Arah kiblat</span><b id="kArah"></b></li>
+            <li><span>Jarak ke Ka'bah</span><b id="kJarak"></b></li>
+            <li><span>Koordinat lokasi</span><b id="kKoord" class="angka"></b></li>
+          </ul>
+          <ul class="tips">
+            <li>Pegang HP mendatar, jauhkan dari benda logam, magnet, dan perangkat elektronik.</li>
+            <li>Kalau arahnya meleset, kalibrasi kompas dengan menggerakkan HP membentuk angka 8 beberapa kali.</li>
+            <li>Kompas HP bisa meleset beberapa derajat. Untuk masjid/musala, cek ulang dengan bayangan matahari di sebelah.</li>
+          </ul>
+        </div>
+        <div class="kartu">
+          <h3>Cek pakai bayangan matahari</h3>
+          <p>Cara paling akurat tanpa alat: tancapkan tongkat tegak lurus di tanah datar, lalu lihat bayangannya pada jam di bawah.</p>
+          <ul class="daftar-info" id="kBayangan"></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" id="pAtur" role="tabpanel" aria-labelledby="tAtur" hidden>
+    <div class="atur">
+      <div class="kartu">
+        <h3>Perhitungan</h3>
+        <p>Bawaannya mengikuti standar Kementerian Agama RI.</p>
+        <div class="f">
+          <label for="aMetode">Metode</label>
+          <select class="pilih" id="aMetode"></select>
+          <small class="bantu" id="aMetodeKet"></small>
+        </div>
+        <div class="f">
+          <span class="lbl">Waktu Ashar</span>
+          <div class="chip-grup" id="aAshar">
+            <button class="chip" type="button" data-v="1" aria-pressed="true">Syafi'i (bayangan 1×)</button>
+            <button class="chip" type="button" data-v="2" aria-pressed="false">Hanafi (bayangan 2×)</button>
+          </div>
+        </div>
+        <div class="f">
+          <label for="aIhtiyat">Ihtiyat (menit pengaman)</label>
+          <div class="stepper" style="max-width:160px"><button type="button" data-langkah="-1" aria-label="Kurangi">−</button><input id="aIhtiyat" type="number" min="0" max="5" inputmode="numeric"><button type="button" data-langkah="1" aria-label="Tambah">+</button></div>
+          <small class="bantu">Ditambahkan ke tiap waktu sholat (Terbit dikurangi). Kemenag memakai 2 menit.</small>
+        </div>
+        <div class="f">
+          <span class="lbl">Koreksi manual per waktu (menit)</span>
+          <div class="koreksi" id="aKoreksi"></div>
+          <small class="bantu">Pakai kalau ingin menyamakan dengan jadwal masjid setempat.</small>
+        </div>
+      </div>
+      <div class="kartu">
+        <h3>Pengingat</h3>
+        <p>Bunyi dan notifikasi saat masuk waktu sholat. Hanya bekerja selama halaman ini terbuka (boleh di tab lain).</p>
+        <div class="f"><label class="saklar">Aktifkan pengingat<input type="checkbox" id="aPengingat"></label><div id="aIzin"></div></div>
+        <div class="f">
+          <span class="lbl">Ingatkan juga sebelum waktunya</span>
+          <div class="chip-grup" id="aSebelum">
+            <button class="chip" type="button" data-v="0">Tidak</button>
+            <button class="chip" type="button" data-v="5">5 menit</button>
+            <button class="chip" type="button" data-v="10">10 menit</button>
+            <button class="chip" type="button" data-v="15">15 menit</button>
+            <button class="chip" type="button" data-v="30">30 menit</button>
+          </div>
+        </div>
+        <div class="f"><label class="saklar">Bunyikan suara<input type="checkbox" id="aSuara"></label></div>
+        <div class="f">
+          <span class="lbl">Waktu yang diingatkan</span>
+          <small class="bantu" style="margin:0 0 8px">Bisa juga diatur lewat ikon lonceng di kartu waktu.</small>
+          <div class="chip-grup" id="aDaftarIngat"></div>
+        </div>
+        <button class="btn" id="bTesSuara" type="button"><svg class="i" viewBox="0 0 24 24"><path d="M11 5 6 9H2v6h4l5 4zM15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>Tes pengingat</button>
+      </div>
+      <div class="kartu">
+        <h3>Tampilan & tanggal</h3>
+        <p>Tersimpan di perangkat ini saja.</p>
+        <div class="f">
+          <span class="lbl">Penyesuaian tanggal Hijriah</span>
+          <div class="chip-grup" id="aHijriah">
+            <button class="chip" type="button" data-v="-2">−2</button>
+            <button class="chip" type="button" data-v="-1">−1 hari</button>
+            <button class="chip" type="button" data-v="0">Tidak</button>
+            <button class="chip" type="button" data-v="1">+1 hari</button>
+            <button class="chip" type="button" data-v="2">+2</button>
+          </div>
+          <small class="bantu">Kalender Ummul Qura (Arab Saudi). Di Indonesia awal bulan bisa beda 1 hari, sesuaikan dengan hasil isbat.</small>
+        </div>
+        <div class="f">
+          <span class="lbl">Tema</span>
+          <div class="chip-grup" id="aTema">
+            <button class="chip" type="button" data-v="otomatis">Ikuti perangkat</button>
+            <button class="chip" type="button" data-v="terang">Terang</button>
+            <button class="chip" type="button" data-v="gelap">Gelap</button>
+          </div>
+        </div>
+        <div class="f">
+          <button class="btn" id="bReset" type="button">Kembalikan pengaturan bawaan</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Waktu dihitung secara astronomis langsung di perangkatmu (sudut Subuh/Isya dan ihtiyat sesuai metode yang dipilih), jadi tetap jalan tanpa internet. Selisih 1–2 menit dengan jadwal resmi itu wajar.</p>
+    <p>Koordinat wilayah (kode Kemendagri) dari paket <a href="https://www.npmjs.com/package/geografis" rel="noopener">geografis</a> (MIT). Lokasimu tidak dikirim ke mana pun.</p>
+  </div>
+</footer>
+
+<dialog id="dLokasi" aria-labelledby="dLokasiJudul">
+  <div class="dkepala">
+    <h2 id="dLokasiJudul">Pilih lokasi</h2>
+    <button class="tutup" type="button" id="bTutupLokasi" aria-label="Tutup"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  </div>
+  <div class="dcari">
+    <div class="kotak-cari">
+      <svg class="i" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="cari" type="search" placeholder="Cari kota, kabupaten, atau kecamatan…" autocomplete="off" spellcheck="false" aria-controls="hasilCari" aria-describedby="petunjukCari">
+    </div>
+    <button class="btn" id="bGps" type="button"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="7"/></svg><span>Pakai lokasi saya sekarang (GPS)</span></button>
+    <p class="galat-gps" id="galatGps" hidden></p>
+    <span id="petunjukCari" hidden>Ketik minimal 2 huruf. Pakai panah atas/bawah lalu Enter untuk memilih.</span>
+  </div>
+  <div class="hasil" id="hasilCari" role="listbox" aria-label="Hasil pencarian"></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
