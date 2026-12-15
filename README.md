@@ -2,6 +2,8 @@
 
 Jadwal sholat untuk seluruh Indonesia (514 kabupaten/kota dan 7.230 kecamatan). Semua waktu dihitung langsung di browser, jadi tetap jalan tanpa internet dan tidak butuh API.
 
+**Demo:** https://jadwal-sholat-two-rust.vercel.app (Vercel)
+
 ## Fitur
 
 - **Hari ini**: 8 waktu (Imsak, Subuh, Terbit, Dhuha, Dzuhur/Jumat, Ashar, Maghrib, Isya), hitung mundur ke waktu berikutnya, tanggal Masehi dan Hijriah.
